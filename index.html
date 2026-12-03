@@ -157,7 +157,7 @@ footer{ margin-top:56px; border-top:2px solid var(--line); padding-top:18px; dis
         <li>30+ hours/week of manual testing given back to the team.</li>
         <li>100+ system screens covered by the automated run.</li>
         <li>Merge-request automation covered by 50 automated tests.</li>
-      </ul><p class="note">No company code, data or client names on this page.</p></div></div>
+      </ul><p class="note">No company code, data or client names on this page. <a href="https://github.com/arthurribettm/alfredo">Open-source rebuild and guide</a> · <a href="https://arthurribettm.github.io/alfredo/">live dashboard</a>.</p></div></div>
     </div>
   </article>
 
@@ -172,6 +172,11 @@ footer{ margin-top:56px; border-top:2px solid var(--line); padding-top:18px; dis
       <div class="row"><div class="k">Problem</div><div class="v"><p>Small businesses need a web presence that brings in customers, not just a storefront: frictionless booking, fast WhatsApp replies, showing up on Google and in AI answers, and AI that knows the business.</p></div></div>
     </div>
     <div class="sub">
+      <article>
+        <h4>Leme: clinic management platform <span class="chip">Pilot</span></h4>
+        <p>Scheduling, patient records and progress notes, payments with PDF receipts, pilates classes with make-up credits, WhatsApp reminders with a one-tap confirmation link and full data export. One shared backend, with each clinic's data isolated and covered by tests. In pilot with two clinics. <a href="https://github.com/arthurribettm/leme-case-study">Case study</a>.</p>
+        <div class="tools"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Cloudflare Pages</span></div>
+      </article>
       <article>
         <h4>Sites that do work <span class="chip live">Paying clients</span></h4>
         <p>Multi-tenant Next.js engine: each new site is a config, not a project from scratch. 24/7 booking with a Pix deposit to hold the slot and end no-shows. Leads see a prototype of their own site during the sales call.</p>
@@ -219,8 +224,8 @@ footer{ margin-top:56px; border-top:2px solid var(--line); padding-top:18px; dis
       <div class="ph"><h3>Right agent per task</h3><span class="chip live">In use</span></div>
       <div class="body">
         <p><span class="lbl">Problem</span>No single model is best at everything.</p>
-        <p><span class="lbl">Solution</span>I split work across Claude Code, Codex, Ollama and Kimi by task type, and I'm building a local AI setup with Ollama.</p>
-        <div class="tools"><span>Claude Code</span><span>Codex</span><span>Ollama</span><span>Kimi</span></div>
+        <p><span class="lbl">Solution</span>I split work across Claude Code, Codex and Antigravity (Gemini) by task type, risk and remaining quota, with shared rules, handoffs and skills. <a href="https://github.com/arthurribettm/multi-ai-dev-workflow">How I set it up</a>.</p>
+        <div class="tools"><span>Claude Code</span><span>Codex</span><span>Antigravity</span><span>Orca</span></div>
       </div>
     </article>
     <article class="proj">
@@ -240,6 +245,19 @@ footer{ margin-top:56px; border-top:2px solid var(--line); padding-top:18px; dis
       </div>
     </article>
   </div>
+
+  <div class="sec-h"><h2>Open-source QA</h2></div>
+
+  <article class="proj" id="excalidraw">
+    <div class="ph">
+      <h3>Excalidraw QA<span class="ctx">Playwright suite on a real open-source app</span></h3>
+      <span class="chip">Public</span>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="k">What</div><div class="v"><p>21 Playwright tests in Chromium, Firefox and WebKit covering drawing, undo and redo, keyboard shortcuts and PNG/SVG export, plus axe accessibility scans and exploratory session notes. Findings are written up as bug reports; one matches an open upstream issue. <a href="https://github.com/arthurribettm/excalidraw-qa">Repository</a>.</p></div></div>
+      <div class="row"><div class="k">Tools</div><div class="v"><div class="tools"><span>Playwright</span><span>TypeScript</span><span>axe-core</span><span>GitHub Actions</span></div></div></div>
+    </div>
+  </article>
 
   <div class="sec-h"><h2>How I work with AI</h2></div>
   <div class="how two">
