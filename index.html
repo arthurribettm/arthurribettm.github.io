@@ -2,260 +2,244 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Arthur Ribett Magalhães: Technical Support and QA Automation (Playwright, TypeScript, AI agents). Fluent English, Brazil (UTC-3), remote.">
-<title>Arthur Ribett Magalhães — Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Magalhães, QA Analyst and test automation</title>
+<meta name="description" content="QA Analyst in Brazil who designs, builds and tests automation with Playwright, TypeScript and AI. Remote, fluent English.">
+<meta name="theme-color" content="#ffc531">
+<link rel="canonical" href="https://arthurribettm.github.io/">
+<link rel="alternate" hreflang="en" href="https://arthurribettm.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurribettm.github.io/pt.html">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;125,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>
-/* Layout: dark-first brutalist build log — heavy expanded display type, hard 2px rules, one column of project "spec sheets" with problem/solution/tools/result rows. */
-:root{
-  --bg:#0e0e12; --panel:#16161c; --fg:#ecebe6; --mute:#9a99a3; --line:#ecebe6; --accent:#8c8cff; --on-accent:#0e0e12;
-  --f-display:"Archivo","Inter","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Inter","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"JetBrains Mono","DejaVu Sans Mono",ui-monospace,monospace;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-  --bg:#f4f4f1; --panel:#ffffff; --fg:#0e0e12; --mute:#55545e; --line:#0e0e12; --accent:#2a2aff; --on-accent:#ffffff; color-scheme:light; } }
-:root[data-theme="light"]{
-  --bg:#f4f4f1; --panel:#ffffff; --fg:#0e0e12; --mute:#55545e; --line:#0e0e12; --accent:#2a2aff; --on-accent:#ffffff; color-scheme:light; }
-
-*{ box-sizing:border-box; }
-body{ background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:16px; line-height:1.55; margin:0; }
-.wrap{ max-width:980px; margin:0 auto; padding-block:48px 72px;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
-a{ color:inherit; }
-a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-
-.eyebrow{ font-family:var(--f-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); }
-.hero{ border-bottom:2px solid var(--line); padding-bottom:28px; display:grid; gap:18px; }
-h1{ font-family:var(--f-display); font-stretch:125%; font-weight:900; text-transform:uppercase;
-  font-size:clamp(40px, 8.4vw, 92px); line-height:.88; letter-spacing:-.02em; margin:0; text-wrap:balance; }
-.pitch{ font-size:clamp(18px, 2.3vw, 22px); line-height:1.45; max-width:62ch; margin:0; }
-.pitch mark{ background:var(--accent); color:var(--on-accent); padding:0 .25em; }
-.links{ display:flex; flex-wrap:wrap; gap:10px; }
-.btn{ font-family:var(--f-mono); font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; text-decoration:none;
-  border:2px solid var(--line); padding:9px 14px; display:inline-flex; gap:8px; align-items:center; }
-.btn:hover{ background:var(--fg); color:var(--bg); }
-.facts{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:2px solid var(--line); }
-.facts > div{ padding:14px 16px; border-right:2px solid var(--line); min-width:0; }
-.facts > div:last-child{ border-right:0; }
-.facts b{ display:block; font-family:var(--f-display); font-stretch:112%; font-weight:700; font-size:20px; line-height:1.15; }
-.facts span{ font-size:14px; color:var(--mute); }
-
-.sec-h{ display:flex; align-items:center; gap:14px; margin:56px 0 18px; }
-.sec-h h2{ font-family:var(--f-mono); font-size:13px; letter-spacing:.16em; text-transform:uppercase; margin:0; font-weight:700; }
-.sec-h::after{ content:""; flex:1; border-top:2px solid var(--line); }
-
-.proj{ border:2px solid var(--line); background:var(--panel); margin-bottom:22px; }
-.proj.feature{ border-color:var(--accent); box-shadow:8px 8px 0 var(--accent); }
-.ph{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px 18px; padding:20px 22px 16px; border-bottom:2px solid var(--line); }
-.proj.feature .ph{ border-bottom-color:var(--accent); }
-.ph h3{ font-family:var(--f-display); font-stretch:112%; font-weight:700; font-size:clamp(22px, 3.2vw, 30px); line-height:1.05; margin:0; letter-spacing:-.01em; }
-.ph .ctx{ display:block; margin-top:6px; font-size:14px; color:var(--mute); font-family:var(--f-body); font-stretch:100%; font-weight:500; letter-spacing:0; }
-.chip{ font-family:var(--f-mono); font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-  border:2px solid var(--line); padding:3px 8px; white-space:nowrap; }
-.chip.live{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-.chip.doc{ border-style:dashed; color:var(--mute); }
-
-.rows{ display:grid; }
-.row{ display:grid; grid-template-columns:150px minmax(0,1fr); border-bottom:1px solid color-mix(in srgb, var(--line) 28%, transparent); }
-.row:last-child{ border-bottom:0; }
-.row .k{ font-family:var(--f-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding:14px 22px; }
-.row .v{ padding:12px 22px 14px 0; min-width:0; }
-.row .v p{ margin:0; max-width:68ch; }
-.row ul{ margin:0; padding-left:0; list-style:none; display:grid; gap:6px; }
-.row li{ position:relative; padding-left:18px; max-width:68ch; }
-.row li::before{ content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; background:var(--fg); }
-.proj.feature .row li::before{ background:var(--accent); }
-.tools{ display:flex; flex-wrap:wrap; gap:6px; }
-.tools span{ font-family:var(--f-mono); font-size:12px; border:1px solid var(--line); padding:2px 7px; }
-.fill{ border:1px dashed var(--accent); color:var(--accent); padding:0 6px; font-family:var(--f-mono); font-size:13px; white-space:nowrap; }
-.note{ font-size:13.5px; color:var(--mute); margin-top:8px; }
-
-.sub{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0; }
-.sub > article{ padding:18px 22px 20px; border-bottom:1px solid color-mix(in srgb, var(--line) 28%, transparent); min-width:0; }
-.sub > article:nth-child(odd){ border-right:1px solid color-mix(in srgb, var(--line) 28%, transparent); }
-.sub h4{ font-family:var(--f-display); font-stretch:112%; font-size:19px; margin:0 0 6px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.sub p{ margin:0 0 10px; font-size:15px; }
-
-.grid3{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
-.grid3 .proj{ margin:0; display:flex; flex-direction:column; }
-.grid3 .ph{ padding:16px 18px 12px; }
-.grid3 .ph h3{ font-size:22px; }
-.grid3 .body{ padding:14px 18px 18px; display:grid; gap:10px; font-size:15px; }
-.grid3 .body p{ margin:0; }
-.grid3 .lbl{ font-family:var(--f-mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); display:block; margin-bottom:2px; }
-
-.how{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); border:2px solid var(--line); }
-.how > div{ padding:16px 18px; border-right:2px solid var(--line); min-width:0; }
-.how > div:last-child{ border-right:0; }
-.how b{ font-family:var(--f-display); font-stretch:112%; font-size:18px; display:block; margin-bottom:4px; }
-.how p{ margin:0; font-size:14.5px; color:var(--mute); }
-
-footer{ margin-top:56px; border-top:2px solid var(--line); padding-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-family:var(--f-mono); font-size:12px; color:var(--mute); letter-spacing:.06em; }
-
-@media (max-width: 760px){
-  .facts, .how{ grid-template-columns:1fr; }
-  .facts > div, .how > div{ border-right:0; border-bottom:2px solid var(--line); }
-  .facts > div:last-child, .how > div:last-child{ border-bottom:0; }
-  .row{ grid-template-columns:1fr; }
-  .row .k{ padding:12px 18px 0; }
-  .row .v{ padding:4px 18px 14px; }
-  .ph{ padding:18px; }
-  .sub{ grid-template-columns:1fr; }
-  .sub > article:nth-child(odd){ border-right:0; }
-  .grid3{ grid-template-columns:1fr; }
-  .proj.feature{ box-shadow:5px 5px 0 var(--accent); }
-}
-@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
-.how.two{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-.how.two > div:nth-child(2n){ border-right:0; }
-.how.two > div:nth-child(-n+2){ border-bottom:2px solid var(--line); }
-@media (max-width: 760px){ .how.two{ grid-template-columns:1fr; } }
-</style>
+<link rel="alternate" hreflang="x-default" href="https://arthurribettm.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arthur Magalhães, QA Analyst and test automation">
+<meta property="og:description" content="QA Analyst in Brazil who designs, builds and tests automation with Playwright, TypeScript and AI. Remote, fluent English.">
+<meta property="og:url" content="https://arthurribettm.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-pass" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14" fill="#1b7a48"/><path d="M7.5 14.5l4.4 4.4 8.6-9.3" fill="none" stroke="#fff" stroke-width="3"/></symbol>
+  <symbol id="m-fail" viewBox="0 0 28 28"><path d="M0 0h28v28H0z" fill="#c3112f"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3"/></symbol>
+  <symbol id="m-robot" viewBox="0 0 28 28"><path d="M14 0l14 14-14 14L0 14z" fill="#2459b8"/><path d="M14 7.5v8M14 18v3" stroke="#fff" stroke-width="3"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="eyebrow">Portfolio · Technical Support &amp; QA Automation · Brazil (UTC-3) · Remote</div>
-    <h1>Arthur Ribett<br>Magalhães</h1>
-    <p class="pitch">I troubleshoot software issues for end users, turn messy bug reports into clear reproduction steps, and build test automation with Playwright and AI agents. In my current role I built <mark>Alfredo</mark>, a QA robot that gives the team back 30+ hours a week.</p>
-    <div class="facts">
-      <div><b>QA Analyst</b><span>B2G ERP software company, promoted from Customer Support in 3 months</span></div>
-      <div><b>Co-founder</b><span>COREX Studios, AI and web presence for small businesses</span></div>
-      <div><b>Fluent English</b><span>Remote freelancer for clients in Brazil and abroad (2022–2025)</span></div>
-    </div>
-    <div class="links">
-      <a class="btn" href="mailto:magalhaesarthurr@gmail.com">Email ↗</a>
-      <a class="btn" href="https://www.linkedin.com/in/arthurribettm" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/arthurribettm" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn" href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a>
-    </div>
-  </header>
-
-  <div class="sec-h"><h2>In production at work</h2></div>
-
-  <article class="proj feature" id="alfredo">
-    <div class="ph">
-      <h3>Project Alfredo<span class="ctx">QA robot and internal automations · B2G ERP software company · 2026–present</span></h3>
-      <span class="chip live">In use</span>
-    </div>
-    <div class="rows">
-      <div class="row"><div class="k">Problem</div><div class="v"><p>Every release, QA repeated the same test script by hand, 3 to 4 hours per round. Merge requests and library builds were also put together manually.</p></div></div>
-      <div class="row"><div class="k">Solution</div><div class="v"><ul>
-        <li>End-to-end test robot written with Claude Code and Playwright. It walks through the system's screens, tests 2 servers every day with no one at the keyboard, and publishes results to its own web dashboard.</li>
-        <li>Integration with the release sign-off spreadsheet: one button builds and sends the merge request (Google Apps Script). I also automated library builds.</li>
-      </ul></div></div>
-      <div class="row"><div class="k">Tools</div><div class="v"><div class="tools"><span>Claude Code</span><span>Playwright</span><span>TypeScript</span><span>Google Apps Script</span><span>Webhooks</span></div></div></div>
-      <div class="row"><div class="k">Result</div><div class="v"><ul>
-        <li>30+ hours/week of manual testing given back to the team.</li>
-        <li>100+ system screens covered by the automated run.</li>
-        <li>Merge-request automation covered by 50 automated tests.</li>
-      </ul><p class="note">No company code, data or client names on this page. <a href="https://github.com/arthurribettm/alfredo">Open-source rebuild and guide</a> · <a href="https://arthurribettm.github.io/alfredo/">live dashboard</a>.</p></div></div>
-    </div>
-  </article>
-
-  <div class="sec-h"><h2>COREX Studios · co-founder</h2></div>
-
-  <article class="proj" id="corex">
-    <div class="ph">
-      <h3>COREX Studios<span class="ctx">AI and web presence for small businesses · co-founder · present</span></h3>
-      <span class="chip live">Paying clients</span>
-    </div>
-    <div class="rows">
-      <div class="row"><div class="k">Problem</div><div class="v"><p>Small businesses need a web presence that brings in customers, not just a storefront: frictionless booking, fast WhatsApp replies, showing up on Google and in AI answers, and AI that knows the business.</p></div></div>
-    </div>
-    <div class="sub">
-      <article>
-        <h4>Leme: clinic management platform <span class="chip">Pilot</span></h4>
-        <p>Scheduling, patient records and progress notes, payments with PDF receipts, pilates classes with make-up credits, WhatsApp reminders with a one-tap confirmation link and full data export. One shared backend, with each clinic's data isolated and covered by tests. In pilot with two clinics. <a href="https://github.com/arthurribettm/leme-case-study">Case study</a>.</p>
-        <div class="tools"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Cloudflare Pages</span></div>
-      </article>
-      <article>
-        <h4>Sites that do work <span class="chip live">Paying clients</span></h4>
-        <p>Multi-tenant Next.js engine: each new site is a config, not a project from scratch. 24/7 booking with a Pix deposit to hold the slot and end no-shows. Leads see a prototype of their own site during the sales call.</p>
-        <div class="tools"><span>Next.js</span><span>Multi-tenant</span><span>Pix</span><span>Claude Code</span></div>
-      </article>
-      <article>
-        <h4>AI agents on WhatsApp <span class="chip live">Paying clients</span></h4>
-        <p>Answer the business's customers automatically, at any hour. Functions designed per niche: booking, quotes, customer reactivation and review replies.</p>
-        <div class="tools"><span>WhatsApp</span><span>LLM</span><span>Automation</span></div>
-      </article>
-      <article>
-        <h4>SEO and GEO</h4>
-        <p>Sites built for Google and AI answers (ChatGPT, AI Overviews): LocalBusiness structured data, name, address and phone matching the Google profile, FAQs in the customer's own words, and attention to Core Web Vitals.</p>
-        <div class="tools"><span>Schema.org</span><span>Google Business Profile</span><span>Core Web Vitals</span></div>
-      </article>
-      <article>
-        <h4>AI knowledge bases (RAG)</h4>
-        <p>A company knowledge base in Markdown (Obsidian + Drive + Git) that Claude queries via MCP. Stable processes are kept apart from weekly state, decisions are saved with one command, and no credential ever enters the base.</p>
-        <div class="tools"><span>Claude</span><span>MCP</span><span>Obsidian</span><span>Git</span></div>
-      </article>
-    </div>
-  </article>
-
-  <article class="proj" id="leadstream">
-    <div class="ph">
-      <h3>LeadStream<span class="ctx">AI-powered B2B prospecting · COREX Studios</span></h3>
-      <span class="chip">Pilot</span>
-    </div>
-    <div class="rows">
-      <div class="row"><div class="k">Problem</div><div class="v"><p>B2B prospecting one lead at a time: finding the right partner, deciding whether to reach out, and writing the message, all by hand.</p></div></div>
-      <div class="row"><div class="k">Solution</div><div class="v"><ul>
-        <li>17-node n8n workflow. Filters companies by capital, age and valid registration, removes corporate partners, and enriches each partner through a public API, with retry and timeout.</li>
-        <li>Qualification with Claude: a cached prompt scores each lead 0–100, explains the score, and writes the outreach message and suggested channel.</li>
-        <li>Routing by score: 70+ hot, 40–69 warm, below 40 dropped. A privacy (LGPD) blocklist runs before any contact, and results land in Google Sheets.</li>
-      </ul></div></div>
-      <div class="row"><div class="k">Tools</div><div class="v"><div class="tools"><span>n8n</span><span>Claude API</span><span>Prompt caching</span><span>REST APIs</span><span>Google Sheets</span></div></div></div>
-      <div class="row"><div class="k">Result</div><div class="v"><p>Piloted with a high-end real estate client.</p></div></div>
-    </div>
-  </article>
-
-  <div class="sec-h"><h2>Agent orchestration</h2></div>
-
-  <div class="grid3">
-    <article class="proj">
-      <div class="ph"><h3>Right agent per task</h3><span class="chip live">In use</span></div>
-      <div class="body">
-        <p><span class="lbl">Problem</span>No single model is best at everything.</p>
-        <p><span class="lbl">Solution</span>I split work across Claude Code, Codex and Antigravity (Gemini) by task type, risk and remaining quota, with shared rules, handoffs and skills. <a href="https://github.com/arthurribettm/multi-ai-dev-workflow">How I set it up</a>.</p>
-        <div class="tools"><span>Claude Code</span><span>Codex</span><span>Antigravity</span><span>Orca</span></div>
+<header class="opening">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <strong>Arthur Magalhães</strong>
+      <ul>
+        <li><a href="#robot">Test robot</a></li>
+        <li><a href="#automations">Automations</a></li>
+        <li><a href="#leme">Leme</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="pt.html" lang="pt-BR" hreflang="pt-BR">Português</a></li>
+      </ul>
+    </nav>
+    <div class="opening-grid">
+      <div>
+        <h1>I build test automation that can tell a real defect from its own mistake.</h1>
+        <p class="intro">I’m a QA Analyst who also develops. I design, build and test automation with Playwright, TypeScript and Apps Script, and I use AI to remove the slow steps. Based in Brazil (UTC-3), fluent in English.</p>
+        <div class="actions">
+          <a class="button" href="#robot">See the test robot</a>
+          <a href="https://github.com/arthurribettm" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthurribettm" rel="noopener">LinkedIn</a>
+        </div>
       </div>
+      <div class="verdicts">
+        <table>
+          <caption>How the robot decides what a failure means</caption>
+          <thead><tr><th class="try" scope="col">First try</th><th class="try" scope="col">Second try</th><th scope="col">What it reports</th></tr></thead>
+          <tbody>
+            <tr class="is-pass"><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td><b>Passed</b><span>Nothing to investigate.</span></td></tr>
+            <tr class="is-flaky"><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><b>Unstable</b><span>It passed on the retry, so it is flagged instead of hidden.</span></td></tr>
+            <tr class="is-defect"><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td><td><b>Product defect</b><span>The screen is wrong twice. Reported with a screenshot.</span></td></tr>
+            <tr class="is-robot"><td><svg class="mark" role="img" aria-label="Robot stopped"><use href="#m-robot"/></svg></td><td><svg class="mark" role="img" aria-label="Robot stopped"><use href="#m-robot"/></svg></td><td><b>Robot failure</b><span>The script broke, not the product. Counted separately.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section id="robot">
+  <div class="wrap">
+    <h2>The test robot</h2>
+    <span class="status live">In use</span>
+    <p class="lead">My main project at work. It opens the screens of a business application every weekday and tells the team what broke.</p>
+    <div class="robot-grid">
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Regression testing meant repeating the same script by hand, screen after screen. And when an automated check fails, someone still has to find out whether the product or the test is at fault.</dd></div>
+        <div><dt>What I built</dt><dd>A Playwright and TypeScript robot with a script for each screen. It runs on a schedule, repeats any screen that fails, saves the evidence, and separates product defects from its own failures.</dd></div>
+        <div><dt>How I test it</dt><dd>I wrote a smaller public version from scratch. Its unit tests and type checks run in GitHub Actions before the robot does, and part of its target is broken on purpose to prove that it catches defects.</dd></div>
+      </dl>
+      <ul class="scope">
+        <li><b>100+</b><span>screens with their own script</span></li>
+        <li><b>3</b><span>environments</span></li>
+        <li><b>Weekdays</b><span>scheduled, no one has to start it</span></li>
+        <li><b>Retry</b><span>on every screen that fails</span></li>
+      </ul>
+    </div>
+
+    <div class="demo">
+      <h3>A public run you can check</h3>
+      <p class="lead">This is a real run of the public version, from December 3, 2026. The red results are expected: SauceDemo, a practice shop, plants defects in its “problem_user” account, and the robot finds them.</p>
+      <div class="demo-grid">
+        <table class="run">
+          <caption>14 screens, 25 checks: 21 passed and 4 failed</caption>
+          <thead><tr><th scope="col">Screen</th><th scope="col">Normal account</th><th scope="col">Account with defects</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Login page</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Product list</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td></tr>
+            <tr><th scope="row">Sort by price</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td></tr>
+            <tr><th scope="row">Product details</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Open a product from the list</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td></tr>
+            <tr><th scope="row">Add a product to the cart</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Side menu</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Cart</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Checkout: your information</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Failed"><use href="#m-fail"/></svg></td></tr>
+            <tr><th scope="row">Checkout: overview</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Checkout: complete</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td></tr>
+            <tr><th scope="row">Practice login form</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><span aria-hidden="true">–</span><span class="sr">Not run on this account</span></td></tr>
+            <tr><th scope="row">Practice checkboxes</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><span aria-hidden="true">–</span><span class="sr">Not run on this account</span></td></tr>
+            <tr><th scope="row">Practice add and remove</th><td><svg class="mark" role="img" aria-label="Passed"><use href="#m-pass"/></svg></td><td><span aria-hidden="true">–</span><span class="sr">Not run on this account</span></td></tr>
+          </tbody>
+        </table>
+        <div class="demo-side">
+          <div>
+            <h3>What it caught</h3>
+            <ul class="found" style="margin-top:14px">
+              <li>Every product shows the same image</li>
+              <li>Sorting by price does not sort</li>
+              <li>A product link opens the wrong product</li>
+              <li>The last name field does not keep the text</li>
+            </ul>
+          </div>
+          <figure>
+            <a href="assets/robot-failure-detail.png"><img src="assets/robot-failure-detail.png" width="2120" height="970" loading="lazy" alt="Dashboard detail of the failed product list: six products share one dog photo, and the check “each product has its own image” is marked as failed"></a>
+            <figcaption>The evidence saved for the first one: the failed check beside the screenshot.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="links"><a href="https://arthurribettm.github.io/alfredo/" rel="noopener">Open the live dashboard</a><a href="https://github.com/arthurribettm/alfredo" rel="noopener">Read the code</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="automations">
+  <div class="wrap">
+    <h2>Other automations I built at work</h2>
+    <p class="lead">Written in general terms. My employer’s name, systems, data and code are not on this page.</p>
+
+    <article class="case">
+      <div>
+        <h3>Deadline reminders</h3>
+        <span class="status live">In use since December 2026</span>
+      </div>
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Deadlines lived in a shared spreadsheet, so someone had to remember to open it and look.</dd></div>
+        <div><dt>What I built</dt><dd>A Google Apps Script automation that reads the deadlines and sends the reminders.</dd></div>
+      </dl>
     </article>
-    <article class="proj">
-      <div class="ph"><h3>24/7 AI station</h3><span class="chip live">In use</span></div>
-      <div class="body">
-        <p><span class="lbl">Problem</span>Projects stalled whenever I left the computer.</p>
-        <p><span class="lbl">Solution</span>An always-on machine. I send the task over Telegram, the agent runs Claude Code, does the work and versions the result in Git/GitHub.</p>
-        <div class="tools"><span>Claude Code</span><span>Telegram</span><span>Git/GitHub</span></div>
+
+    <article class="case">
+      <div>
+        <h3>Merge requests from a spreadsheet button</h3>
+        <span class="status">Built and installed</span>
       </div>
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Asking for a merge meant putting together the same message by hand every time.</dd></div>
+        <div><dt>What I built</dt><dd>A button in the team’s spreadsheet, written in Apps Script, that puts the request together and sends it to the team chat.</dd></div>
+        <div><dt>How I test it</dt><dd>49 automated tests.</dd></div>
+      </dl>
     </article>
-    <article class="proj">
-      <div class="ph"><h3>Hub-and-spoke</h3><span class="chip live">In use</span></div>
-      <div class="body">
-        <p><span class="lbl">Problem</span>Long chats mix topics and lose context.</p>
-        <p><span class="lbl">Solution</span>A central Claude chat takes the request and routes it to specialized chats through skills, all reading the same knowledge base.</p>
-        <div class="tools"><span>Claude</span><span>Skills</span><span>MCP</span></div>
+
+    <article class="case">
+      <div>
+        <h3>Java library builds</h3>
+        <span class="status">Rehearsed, not generating real builds yet</span>
       </div>
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Building Java libraries with Maven is a manual sequence where a wrong step can be costly.</dd></div>
+        <div><dt>What I built</dt><dd>An automation that walks through the build sequence, with safety locks that stop it before anything irreversible.</dd></div>
+        <div><dt>How I test it</dt><dd>Rehearsals with the locks on. Generating real builds is the next step, not something it does today.</dd></div>
+      </dl>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Record a test, let AI write the script</h3>
+        <span class="status">Built</span>
+      </div>
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Colleagues know the screens well, but writing a Playwright script takes programming.</dd></div>
+        <div><dt>What I built</dt><dd>A kit where a colleague records the test on screen and AI writes the script from the recording.</dd></div>
+        <div><dt>How I test it</dt><dd>A validator checks each script the AI writes before it can be accepted.</dd></div>
+      </dl>
     </article>
   </div>
+</section>
 
-  <div class="sec-h"><h2>How I work with AI</h2></div>
-  <div class="how two">
-    <div><b>Second brain</b><p>A Markdown vault with the context of every project: decisions, current state and processes. Every AI session starts by reading it and ends by saving what changed, so context doesn't die with the chat.</p></div>
-    <div><b>Several AIs on one problem</b><p>Before building, I run the idea past Claude, Codex, Kimi and Ollama: one proposes, another critiques, another looks for the hole. I decide with the answers side by side.</p></div>
-    <div><b>Custom skills</b><p>I wrote skills that teach Claude to run processes my way: niche discovery, SOP writing, Git-based knowledge base upkeep, rubric-based text review, and analysis with parallel agents.</p></div>
-    <div><b>Repositories</b><p>One repo per project, knowledge base versioned in Git, secrets always out of the code, and commits that describe the decision, not the file. Client and employer work stays private.</p></div>
+<section id="leme">
+  <div class="wrap">
+    <h2>Leme, my own product</h2>
+    <span class="status live">In use</span>
+    <p class="lead">Clinic management for physiotherapy, pilates and aesthetics. I design, build and test it on my own, and it is in use by its first paying customers.</p>
+    <div class="product-grid">
+      <figure class="screens">
+        <img src="assets/fisio-record-desktop.png" width="1280" height="800" loading="lazy" alt="Leme on a computer: patient record with a body map and exercise progress">
+        <img class="phone" src="assets/estetica-schedule-mobile.png" width="390" height="844" loading="lazy" alt="Leme on a phone: the day’s schedule in an aesthetics clinic">
+        <figcaption>Interface in Portuguese. Clinics and patients shown are fictional.</figcaption>
+      </figure>
+      <dl class="story">
+        <div><dt>Problem</dt><dd>Small clinics run on paper, chat messages and spreadsheets, often from a phone between appointments.</dd></div>
+        <div><dt>What I built</dt><dd>Scheduling, patient records, payments and appointment confirmation in one tap. React, TypeScript and Supabase, with each clinic’s data isolated in the database.</dd></div>
+        <div><dt>How I test it</dt><dd>Playwright from 360 px phones to desktop, database tests that try to cross from one clinic to another, and rules broken on purpose to prove those tests fail when they should.</dd></div>
+      </dl>
+    </div>
+    <p class="links"><a href="https://leme-areas.corex-clinicas.pages.dev" rel="noopener">Open the preview</a><a href="https://github.com/arthurribettm/leme-case-study" rel="noopener">Read the case study</a></p>
   </div>
+</section>
 
-  <footer><span>ARTHUR RIBETT MAGALHÃES · TECHNICAL SUPPORT &amp; QA AUTOMATION</span><span>Systems Analysis &amp; Development (ADS) student · updated Dec 2026</span></footer>
-</div>
+<section class="ai">
+  <div class="wrap split">
+    <h2>How I work with AI</h2>
+    <div class="pairs">
+      <div><h3>AI drafts, I decide</h3><p>I use Claude Code, Codex and Antigravity every day to write and refactor code. Test design, exploratory testing, reliability rules and the review of every change stay with me.</p></div>
+      <div><h3>Generated work has to pass a check</h3><p>A script written by AI goes through a validator. A test suite has to fail when I break the rule it protects. Without that, a green result says very little.</p></div>
+      <div><h3>The right tool for the size of the task</h3><p>I choose the model by risk, size and cost, and keep each task isolated so the change is easy to review.</p></div>
+      <p class="links" style="margin-top:0"><a href="https://github.com/arthurribettm/multi-ai-dev-workflow" rel="noopener">See how I organize it</a></p>
+    </div>
+  </div>
+</section>
 
+<section>
+  <div class="wrap split">
+    <h2>Background</h2>
+    <!-- Photo: when assets/arthur.jpg exists (same one as LinkedIn), place it under this heading. -->
+    <ul class="history">
+      <li><span>Since June 2026</span><b>QA Analyst</b><p>Promoted to QA after 3 months in support, where I started in March 2026.</p></li>
+      <li><span>Since January 2026</span><b>COREX Studios</b><p>Where I build Leme.</p></li>
+      <li><span>Since 2022</span><b>Freelance development</b></li>
+      <li><span>In progress</span><b>Studies at UniBF</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap" style="padding-block:clamp(56px,7vw,96px)">
+    <h2>Get in touch</h2>
+    <p class="lead">Write to me by email or on LinkedIn.</p>
+    <ul>
+      <li><a href="mailto:magalhaesarthurr@gmail.com">magalhaesarthurr@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/arthurribettm" rel="noopener">linkedin.com/in/arthurribettm</a></li>
+      <li><a href="https://github.com/arthurribettm" rel="noopener">github.com/arthurribettm</a></li>
+    </ul>
+    <small>This page has no trackers and loads nothing from other sites.</small>
+  </div>
+</footer>
 </body>
 </html>
